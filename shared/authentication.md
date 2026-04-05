@@ -67,8 +67,8 @@ When key is not found:
    {"code": 0, "message": "ok", "data": {"status": "code_sent", "expires_in": 600}}
    ```
    If `code != 0`, show the error message. Common errors:
-   - code `-2`: 请等待 N 秒后再发送（cooldown）
-   - code `-3`: 今日短信发送次数已达上限
+   - code `-2`: 请等待 N 秒后再发送（60秒冷却）
+   - code `-3`: 今日短信发送次数已达上限（每日最多5次）
    - code `-4`: 短信发送失败
 
 9. Mask the middle 4 digits and prompt for code:
