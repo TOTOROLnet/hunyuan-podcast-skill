@@ -18,7 +18,17 @@ X-Source: skill
 ```
 
 ## Key Check Flow
-1. Run in Bash: `if [ -z "$HUNYUAN_PODCAST_KEY" ] || [[ ! "$HUNYUAN_PODCAST_KEY" =~ ^pk_ ]]; then echo "MISSING"; else echo "OK"; fi`
+1. Run in Bash (checks env var first, then reads from shell config file):
+   ```bash
+   KEY="${HUNYUAN_PODCAST_KEY}"
+   if [ -z "$KEY" ] || [[ ! "$KEY" =~ ^pk_ ]]; then
+     KEY=$(grep -o 'HUNYUAN_PODCAST_KEY="[^"]*"' ~/.zshrc 2>/dev/null | tail -1 | cut -d'"' -f2)
+   fi
+   if [ -z "$KEY" ] || [[ ! "$KEY" =~ ^pk_ ]]; then
+     KEY=$(grep -o 'HUNYUAN_PODCAST_KEY="[^"]*"' ~/.bashrc 2>/dev/null | tail -1 | cut -d'"' -f2)
+   fi
+   if [ -z "$KEY" ] || [[ ! "$KEY" =~ ^pk_ ]]; then echo "MISSING"; else export HUNYUAN_PODCAST_KEY="$KEY"; echo "OK"; fi
+   ```
 2. If `OK` → proceed to Step 0
 3. If `MISSING` → start registration flow below
 

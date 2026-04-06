@@ -13,7 +13,10 @@ NEVER ask the user to choose a language.
 
 After submitting a podcast task, start a background poll loop.
 
-Use Bash tool with `run_in_background: true` and `timeout: 600000`:
+**Preferred**: Use Bash tool with `run_in_background: true` and `timeout: 600000`.
+**Fallback**: If your platform does not support `run_in_background` (e.g. OpenClaw), run the same polling script as a **foreground** Bash command with `timeout: 600000`. The script will block until completion — this is acceptable since podcast generation takes 1-5 minutes.
+
+**Important**: After the polling script completes (background or foreground), you MUST read its output and present the results to the user. Do NOT treat it as fire-and-forget.
 
 ```bash
 BASE_URL="${HUNYUAN_PODCAST_API_BASE:-https://1314374935-27kjc6k0wh.ap-guangzhou.tencentscf.com}"

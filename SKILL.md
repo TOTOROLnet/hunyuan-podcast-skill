@@ -35,9 +35,16 @@ Generate AI podcast episodes using the Hunyuan Podcast API.
 
 ### Step -1: API Key Check
 
-Run this Bash command to check:
+Run this Bash command to check (tries env var first, then reads from shell config):
 ```bash
-if [ -z "$HUNYUAN_PODCAST_KEY" ] || [[ ! "$HUNYUAN_PODCAST_KEY" =~ ^pk_ ]]; then echo "MISSING"; else echo "OK"; fi
+KEY="${HUNYUAN_PODCAST_KEY}"
+if [ -z "$KEY" ] || [[ ! "$KEY" =~ ^pk_ ]]; then
+  KEY=$(grep -o 'HUNYUAN_PODCAST_KEY="[^"]*"' ~/.zshrc 2>/dev/null | tail -1 | cut -d'"' -f2)
+fi
+if [ -z "$KEY" ] || [[ ! "$KEY" =~ ^pk_ ]]; then
+  KEY=$(grep -o 'HUNYUAN_PODCAST_KEY="[^"]*"' ~/.bashrc 2>/dev/null | tail -1 | cut -d'"' -f2)
+fi
+if [ -z "$KEY" ] || [[ ! "$KEY" =~ ^pk_ ]]; then echo "MISSING"; else export HUNYUAN_PODCAST_KEY="$KEY"; echo "OK"; fi
 ```
 
 - If `OK` → proceed to Step 0
